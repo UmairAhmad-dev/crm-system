@@ -3,13 +3,23 @@ const Lead = require("../models/Lead");
 // CREATE
 const createLead = async (req, res) => {
   try {
+    console.log("🔥 CREATE LEAD HIT");
+    console.log("BODY:", req.body);
+
     const lead = await Lead.create(req.body);
-    res.status(201).json(lead);
+
+    console.log("✅ SAVED SUCCESSFULLY:", lead);
+
+    return res.status(201).json(lead);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.log("❌ FULL ERROR:", err);
+
+    return res.status(500).json({
+      message: err.message,
+      error: err,
+    });
   }
 };
-
 // GET ALL (SEARCH + FILTER)
 const getLeads = async (req, res) => {
   try {

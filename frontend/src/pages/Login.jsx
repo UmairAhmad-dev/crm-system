@@ -21,7 +21,9 @@ function Login() {
 
       alert("Login successful 🚀");
 
-      navigate("/dashboard");
+      // IMPORTANT FIX (forces reload so App.jsx updates token)
+      window.location.href = "/dashboard";
+
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     }
